@@ -1,55 +1,56 @@
+---
+type: ssot
+owner: governance-team
+last_updated: 2026-12-16
+last-reviewed: 2026-12-16
+lifecycle: entry
+status: active
+---
+
 # AGENTS.md — LLM Gateway
 
-> eCOS v5 LLM 网关 · 模型路由 + 负载均衡 + 降级 + 计费
+> LLM Provider 抽象层 —— 统一接入 Ollama / OpenAI / Anthropic / Gemini 等
 
-## Quick Commands
+## Role
 
-```bash
-cd projects/llm-gateway
-uv run pytest tests/ -q
-uv run ruff check src/
-```
+- Layer: L2
+- Stack: Python / uv / pytest
+- Responsibility: LLM Provider 抽象层 —— 统一接入 Ollama / OpenAI / Anthropic / Gemini 等
 
-## Architecture
+## Before Editing
 
-LLM 请求的统一入口层，正在往 AetherForge 收敛：
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-```
-aetherforge/           ── 目标归宿（蜂群引擎网关）
-llm-gateway/          ── 现状（本仓，待迁移）
-```
-
-### 能力
-
-- **模型路由** — 按模型/供应商/优先级分发请求
-- **负载均衡** — 多实例、多 API Key 轮询
-- **降级策略** — 主模型不可用时 fallback
-- **计费审计** — 用量统计和成本核算
-
-## Dependencies
-
-- Python >=3.10, uv
-- httpx 作为 HTTP 客户端
-
-## Testing
+## Commands
 
 ```bash
 uv run pytest tests/ -q
+uv run python -m llm_gateway --help
 ```
 
+## Key Files
 
-## Bus foundation (跨仓依赖)
-
-本项目通过 `llm_gateway/bus_adapter.py` 接入 [bus-foundation](https://github.com/starlink-awaken/omostation/tree/main/projects/bus-foundation) (R66 独立仓):
-
-```python
-from bus_foundation import publish, subscribe, schedule, BusEnvelope
+```
+src/llm_gateway/
+tests/
+pyproject.toml
 ```
 
-- **Public API**: `publish` / `subscribe` / `schedule` / `BusEnvelope` / `EventType`
-- **零 agora 依赖**: bus-foundation 是 standalone Python package
-- **公共 API 冻结 6 月** (从 2026-06-12 起)
-- **L0 协议层提升**: 评估 R70-R72, 决策 **Path C: Defer Indefinitely** (见 `projects/bus-foundation/docs/ADR-0003-no-l0-promotion.md`)
-- **修改 bus-foundation**: 提 PR 到 `projects/bus-foundation/`, 改完跑该项目的 `uv run pytest -q` 验证
+## Always Do
 
-> 不要直接 import `agora.bus` (那是 backward-compat shim)。新代码用 `from bus_foundation import ...`。
+- 改动前读相关源码与测试；跑项目本地测试。
+- 新增/修改 SSOT 类文件后同步引用与索引。
+- 保持文档 frontmatter 的 `last_updated` 与实际一致。
+
+## Never Do
+
+- 不提交密钥/个人身份/绝对本机路径（用环境变量或 `~`）。
+- 不绕过 git hooks（`--no-verify` 等）；钩子失败修根因。
+- 不硬编码易变事实（端口、健康数值、计数）到文档。
+
+## Resources
+
+- [README.md](README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
