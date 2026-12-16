@@ -3,6 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
+readme = "README.md"
 name = "llm-gateway"
 version = "1.0.0"
 description = "LLM Provider 抽象层 — Ollama/OpenAI/Anthropic/Gemini/DeepSeek/HITL"
@@ -31,3 +33,6 @@ packages = ["src/llm_gateway"]
 
 [tool.uv.sources]
 bus-foundation = { path = "../bus-foundation" }
+
+[project.urls]
+Repository = "https://github.com/starlink-awaken/omostation-llm-gateway"
