@@ -17,6 +17,9 @@ last-reviewed: 2026-12-16
 
 > L2 · LLM Provider 抽象层 —— 统一接入 Ollama / OpenAI / Anthropic / Gemini / DeepSeek，含注册、调度、熔断与 HITL。
 
+
+> 📖 **上手**：[`docs/GUIDE.md`](docs/GUIDE.md) · ▶️ **可运行示例**：[`examples/`](examples/)
+
 ## What It Owns
 
 LLM 供应商抽象层：Provider 接口、模型注册与路由调度、熔断/重试、MCP Server 与 CLI，并接入 L0 SSOT M1 `compute_engine` 节点。
