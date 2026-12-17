@@ -7,6 +7,7 @@ This directory collects project-level documentation for **omostation-llm-gateway
 
 ## Document Map
 
+- [GUIDE.md](GUIDE.md) — 引导与使用手册（安装 / 快速开始 / 示例）
 - [`../README.md`](../README.md) — Project overview and quick start
 - [`../README.zh.md`](../README.zh.md) — 简体中文项目介绍
 - [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — Architecture overview
